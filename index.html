@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZAID — Digital Identity</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   ZAID — FUTURISTIC CV
+===================================================== */
+
+:root{
+    --black:#030303;
+    --black2:#080808;
+    --wine:#751536;
+    --wine2:#a62650;
+    --wine3:#d34b73;
+    --white:#fff;
+    --gray:#9d9699;
+    --line:rgba(255,255,255,.08);
+    --glow:rgba(166,38,80,.45);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Inter",sans-serif;
+    background:#030303;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* =====================================================
+   CUSTOM CURSOR
+===================================================== */
+
+.cursor{
+    position:fixed;
+    width:12px;
+    height:12px;
+    background:var(--wine3);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:99999;
+    transform:translate(-50%,-50%);
+    box-shadow:
+        0 0 15px var(--wine3),
+        0 0 35px var(--wine2);
+}
+
+.cursor-ring{
+    position:fixed;
+    width:38px;
+    height:38px;
+    border:1px solid rgba(211,75,115,.6);
+    border-radius:50%;
+    pointer-events:none;
+    z-index:99998;
+    transform:translate(-50%,-50%);
+    transition:.08s;
+}
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+.background{
+    position:fixed;
+    inset:0;
+    z-index:-10;
+    overflow:hidden;
+    background:
+        radial-gradient(
+            circle at 50% 20%,
+            rgba(117,21,54,.17),
+            transparent 35%
+        ),
+        #030303;
+}
+
+.glow{
+    position:absolute;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.25;
+}
+
+.glow.one{
+    width:500px;
+    height:500px;
+    background:#7b163b;
+    top:-200px;
+    left:-200px;
+}
+
+.glow.two{
+    width:450px;
+    height:450px;
+    background:#a62650;
+    right:-200px;
+    top:35%;
+}
+
+.glow.three{
+    width:350px;
+    height:350px;
+    background:#5d102b;
+    left:20%;
+    bottom:-150px;
+}
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.grid{
+    position:absolute;
+    inset:0;
+    opacity:.12;
+
+    background-image:
+        linear-gradient(
+            rgba(255,255,255,.08) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255,255,255,.08) 1px,
+            transparent 1px
+        );
+
+    background-size:60px 60px;
+
+    mask-image:
+        linear-gradient(
+            to bottom,
+            black,
+            transparent 85%
+        );
+
+    animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+
+    from{
+        transform:translateY(0);
+    }
+
+    to{
+        transform:translateY(60px);
+    }
+
+}
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:500;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:22px 7%;
+
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(3,3,3,.9),
+            transparent
+        );
+
+    transition:.4s;
+}
+
+nav.scrolled{
+    background:rgba(3,3,3,.82);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--line);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:900;
+    letter-spacing:5px;
+
+    background:
+        linear-gradient(
+            90deg,
+            white,
+            var(--wine3)
+        );
+
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+nav a{
+    color:#aaa;
+    text-decoration:none;
+    font-size:12px;
+    letter-spacing:1px;
+    transition:.3s;
+}
+
+nav a:hover{
+    color:white;
+}
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero{
+    min-height:100vh;
+    position:relative;
+
+    display:flex;
+    align-items:center;
+
+    padding:120px 7% 70px;
+}
+
+.hero-content{
+    max-width:1250px;
+    width:100%;
+    margin:auto;
+
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:70px;
+    align-items:center;
+}
+
+.hero-small{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    color:var(--wine3);
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:4px;
+
+    margin-bottom:25px;
+}
+
+.hero-small::before{
+    content:"";
+    width:35px;
+    height:1px;
+    background:var(--wine3);
+}
+
+.hero h1{
+    font-size:
+        clamp(90px,14vw,190px);
+
+    line-height:.78;
+
+    letter-spacing:-10px;
+
+    font-weight:900;
+
+    margin-left:-8px;
+}
+
+.hero h1 .outline{
+    color:transparent;
+
+    -webkit-text-stroke:
+        1px rgba(255,255,255,.55);
+}
+
+.hero h1 .wine{
+    color:var(--wine2);
+
+    text-shadow:
+        0 0 50px
+        rgba(166,38,80,.25);
+}
+
+.hero-text{
+    max-width:570px;
+
+    margin-top:35px;
+
+    color:var(--gray);
+
+    font-size:15px;
+    line-height:1.9;
+}
+
+.hero-actions{
+    display:flex;
+    gap:14px;
+    margin-top:35px;
+}
+
+.btn{
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    padding:15px 24px;
+
+    color:white;
+    text-decoration:none;
+
+    font-size:11px;
+    font-weight:700;
+
+    letter-spacing:1px;
+
+    border:1px solid var(--line);
+
+    overflow:hidden;
+
+    transition:.35s;
+}
+
+.btn::before{
+    content:"";
+
+    position:absolute;
+    inset:0;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,255,255,.15),
+            transparent
+        );
+
+    transform:translateX(-100%);
+    transition:.5s;
+}
+
+.btn:hover::before{
+    transform:translateX(100%);
+}
+
+.btn.primary{
+    background:var(--wine);
+    border-color:var(--wine2);
+
+    box-shadow:
+        0 15px 50px
+        rgba(117,21,54,.3);
+}
+
+.btn:hover{
+    transform:translateY(-4px);
+}
+
+/* =====================================================
+   HERO VISUAL
+===================================================== */
+
+.visual{
+    height:520px;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.core{
+    width:260px;
+    height:260px;
+
+    border-radius:50%;
+
+    position:relative;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:
+        radial-gradient(
+            circle,
+            #16060c,
+            #050505 65%
+        );
+
+    border:
+        1px solid
+        rgba(211,75,115,.6);
+
+    box-shadow:
+        0 0 60px
+        rgba(166,38,80,.2),
+
+        inset 0 0 60px
+        rgba(166,38,80,.1);
+}
+
+.core::before{
+    content:"";
+
+    position:absolute;
+    inset:15px;
+
+    border-radius:50%;
+
+    border:
+        1px dashed
+        rgba(211,75,115,.4);
+
+    animation:spin 15s linear infinite;
+}
+
+.core::after{
+    content:"";
+
+    position:absolute;
+    inset:-35px;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(211,75,115,.15);
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+.core-letter{
+    font-size:120px;
+    font-weight:900;
+
+    color:transparent;
+
+    -webkit-text-stroke:
+        2px var(--wine3);
+
+    text-shadow:
+        0 0 40px
+        rgba(211,75,115,.3);
+}
+
+/* orbit */
+
+.orbit{
+    position:absolute;
+
+    border-radius:50%;
+
+    border:
+        1px solid
+        rgba(211,75,115,.22);
+}
+
+.orbit.one{
+    width:370px;
+    height:370px;
+    animation:orbit1 14s linear infinite;
+}
+
+.orbit.two{
+    width:470px;
+    height:210px;
+
+    transform:rotate(-35deg);
+
+    animation:orbit2 10s linear infinite;
+}
+
+.orbit.three{
+    width:500px;
+    height:300px;
+
+    transform:rotate(55deg);
+
+    animation:orbit2 15s linear infinite reverse;
+}
+
+@keyframes orbit1{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+@keyframes orbit2{
+    to{
+        transform:rotate(395deg);
+    }
+}
+
+.orbit-dot{
+    position:absolute;
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--wine3);
+
+    box-shadow:
+        0 0 15px
+        var(--wine3);
+}
+
+/* =====================================================
+   SCROLL INDICATOR
+===================================================== */
+
+.scroll{
+    position:absolute;
+
+    bottom:35px;
+    left:7%;
+
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    color:#666;
+
+    font-size:9px;
+    letter-spacing:3px;
+}
+
+.scroll-line{
+    width:45px;
+    height:1px;
+
+    background:var(--wine2);
+}
+
+/* =====================================================
+   SECTIONS
+===================================================== */
+
+section{
+    max-width:1250px;
+    margin:auto;
+
+    padding:
+        130px 7%;
+}
+
+.section-top{
+    display:flex;
+    align-items:center;
+    gap:15px;
+
+    color:var(--wine3);
+
+    font-size:10px;
+    font-weight:700;
+
+    letter-spacing:4px;
+
+    margin-bottom:15px;
+}
+
+.section-top::before{
+    content:"";
+
+    width:30px;
+    height:1px;
+
+    background:var(--wine3);
+}
+
+.section-title{
+    font-size:
+        clamp(40px,6vw,70px);
+
+    line-height:1;
+
+    letter-spacing:-3px;
+
+    margin-bottom:55px;
+}
+
+.section-title span{
+    color:var(--wine2);
+}
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about-grid{
+    display:grid;
+    grid-template-columns:1.2fr .8fr;
+    gap:25px;
+}
+
+.card{
+    position:relative;
+
+    padding:40px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,255,255,.045),
+            rgba(255,255,255,.015)
+        );
+
+    border:1px solid var(--line);
+
+    overflow:hidden;
+
+    transition:.4s;
+}
+
+.card::before{
+    content:"";
+
+    position:absolute;
+
+    width:150px;
+    height:150px;
+
+    background:var(--wine);
+
+    filter:blur(100px);
+
+    opacity:.12;
+
+    right:-80px;
+    bottom:-80px;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+
+    border-color:
+        rgba(166,38,80,.4);
+}
+
+.card-number{
+    color:var(--wine3);
+
+    font-size:11px;
+    letter-spacing:3px;
+
+    margin-bottom:25px;
+}
+
+.card h3{
+    font-size:24px;
+    margin-bottom:18px;
+}
+
+.card p{
+    color:var(--gray);
+    font-size:14px;
+    line-height:1.9;
+}
+
+.education{
+    margin-top:25px;
+    padding-top:25px;
+
+    border-top:
+        1px solid var(--line);
+}
+
+.education strong{
+    display:block;
+    color:white;
+    margin-bottom:5px;
+}
+
+.education span{
+    color:var(--wine3);
+    font-size:13px;
+}
+
+/* =====================================================
+   NUMBERS
+===================================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:1px;
+
+    margin-top:25px;
+
+    background:
+        rgba(255,255,255,.06);
+}
+
+.stat{
+    padding:35px 25px;
+
+    background:#070707;
+}
+
+.stat-number{
+    font-size:45px;
+    font-weight:900;
+
+    color:var(--wine2);
+}
+
+.stat-label{
+    color:#777;
+
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+/* =====================================================
+   SKILLS
+===================================================== */
+
+.skills{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:15px;
+}
+
+.skill{
+    padding:25px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border:
+        1px solid var(--line);
+
+    transition:.35s;
+}
+
+.skill:hover{
+    border-color:
+        rgba(166,38,80,.5);
+
+    background:
+        rgba(117,21,54,.06);
+}
+
+.skill-head{
+    display:flex;
+    justify-content:space-between;
+
+    margin-bottom:15px;
+}
+
+.skill-name{
+    font-weight:600;
+    font-size:14px;
+}
+
+.skill-percent{
+    color:var(--wine3);
+    font-size:11px;
+}
+
+.skill-bar{
+    height:3px;
+    background:#191919;
+}
+
+.skill-bar span{
+    display:block;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--wine),
+            var(--wine3)
+        );
+
+    box-shadow:
+        0 0 12px
+        rgba(211,75,115,.4);
+}
+
+/* =====================================================
+   EXPERIENCE
+===================================================== */
+
+.timeline{
+    position:relative;
+
+    border-left:
+        1px solid
+        rgba(166,38,80,.4);
+
+    padding-left:35px;
+}
+
+.timeline-item{
+    position:relative;
+
+    margin-bottom:45px;
+
+    padding:30px;
+
+    background:
+        rgba(255,255,255,.025);
+
+    border:
+        1px solid var(--line);
+}
+
+.timeline-item::before{
+    content:"";
+
+    position:absolute;
+
+    width:9px;
+    height:9px;
+
+    border-radius:50%;
+
+    background:var(--wine3);
+
+    left:-40px;
+    top:35px;
+
+    box-shadow:
+        0 0 20px
+        var(--wine3);
+}
+
+.timeline-date{
+    color:var(--wine3);
+
+    font-size:10px;
+    letter-spacing:2px;
+
+    margin-bottom:12px;
+}
+
+.timeline h3{
+    font-size:21px;
+    margin-bottom:10px;
+}
+
+.timeline p{
+    color:var(--gray);
+    font-size:14px;
+}
+
+/* =====================================================
+   COURSES
+===================================================== */
+
+.courses{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:15px;
+}
+
+.course{
+    min-height:180px;
+
+    padding:30px;
+
+    border:
+        1px solid var(--line);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(117,21,54,.10),
+            rgba(255,255,255,.015)
+        );
+
+    transition:.35s;
+}
+
+.course:hover{
+    transform:
+        translateY(-8px)
+        scale(1.02);
+
+    border-color:
+        var(--wine2);
+
+    box-shadow:
+        0 20px 60px
+        rgba(117,21,54,.12);
+}
+
+.course-number{
+    color:var(--wine3);
+
+    font-size:10px;
+    letter-spacing:3px;
+
+    margin-bottom:25px;
+}
+
+.course h3{
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.course p{
+    color:#777;
+    font-size:12px;
+}
+
+/* =====================================================
+   CONTACT
+===================================================== */
+
+.contact{
+    text-align:center;
+}
+
+.contact .section-top{
+    justify-content:center;
+}
+
+.contact-description{
+    max-width:550px;
+
+    margin:
+        -25px auto 35px;
+
+    color:var(--gray);
+
+    font-size:14px;
+}
+
+.contact-buttons{
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+}
+
+.contact-button{
+    padding:
+        14px 25px;
+
+    color:white;
+
+    text-decoration:none;
+
+    border:
+        1px solid var(--line);
+
+    font-size:11px;
+    letter-spacing:1px;
+
+    transition:.3s;
+}
+
+.contact-button:hover{
+    background:var(--wine);
+
+    border-color:
+        var(--wine2);
+
+    transform:
+        translateY(-4px);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+footer{
+    border-top:
+        1px solid var(--line);
+
+    padding:
+        30px 7%;
+
+    display:flex;
+    justify-content:space-between;
+
+    color:#555;
+
+    font-size:10px;
+    letter-spacing:2px;
+}
+
+footer strong{
+    color:var(--wine3);
+}
+
+/* =====================================================
+   REVEAL
+===================================================== */
+
+.reveal{
+    opacity:0;
+
+    transform:
+        translateY(35px);
+
+    transition:
+        1s ease;
+}
+
+.reveal.active{
+    opacity:1;
+
+    transform:
+        translateY(0);
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media(max-width:900px){
+
+    nav ul{
+        display:none;
+    }
+
+    .hero{
+        padding:
+            130px 7% 70px;
+    }
+
+    .hero-content{
+        grid-template-columns:1fr;
+
+        text-align:center;
+    }
+
+    .hero-small{
+        justify-content:center;
+    }
+
+    .hero h1{
+        font-size:
+            clamp(
+                80px,
+                20vw,
+                130px
+            );
+
+        letter-spacing:-7px;
+    }
+
+    .hero-text{
+        margin-left:auto;
+        margin-right:auto;
+    }
+
+    .hero-actions{
+        justify-content:center;
+    }
+
+    .visual{
+        height:420px;
+    }
+
+    .core{
+        width:220px;
+        height:220px;
+    }
+
+    .core-letter{
+        font-size:100px;
+    }
+
+    .orbit.one{
+        width:320px;
+        height:320px;
+    }
+
+    .orbit.two{
+        width:390px;
+        height:180px;
+    }
+
+    .orbit.three{
+        width:420px;
+        height:260px;
+    }
+
+    .about-grid{
+        grid-template-columns:1fr;
+    }
+
+    .skills{
+        grid-template-columns:1fr;
+    }
+
+    .courses{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:
+            90px 6%;
+    }
+
+    .hero{
+        padding:
+            120px 6% 50px;
+    }
+
+    .hero h1{
+        font-size:75px;
+    }
+
+    .visual{
+        height:350px;
+    }
+
+    .core{
+        width:180px;
+        height:180px;
+    }
+
+    .core-letter{
+        font-size:80px;
+    }
+
+    .orbit.one{
+        width:270px;
+        height:270px;
+    }
+
+    .orbit.two{
+        width:320px;
+        height:150px;
+    }
+
+    .orbit.three{
+        width:350px;
+        height:220px;
+    }
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .courses{
+        grid-template-columns:1fr;
+    }
+
+    .card{
+        padding:28px;
+    }
+
+    footer{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+    .cursor,
+    .cursor-ring{
+        display:none;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- =====================================================
+     BACKGROUND
+===================================================== -->
+
+<div class="background">
+
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="glow three"></div>
+
+    <div class="grid"></div>
+
+</div>
+
+
+<!-- CURSOR -->
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav id="navbar">
+
+    <div class="logo">
+        Z
+    </div>
+
+    <ul>
+
+        <li>
+            <a href="#about">
+                ABOUT
+            </a>
+        </li>
+
+        <li>
+            <a href="#skills">
+                SKILLS
+            </a>
+        </li>
+
+        <li>
+            <a href="#experience">
+                EXPERIENCE
+            </a>
+        </li>
+
+        <li>
+            <a href="#courses">
+                COURSES
+            </a>
+        </li>
+
+        <li>
+            <a href="#contact">
+                CONTACT
+            </a>
+        </li>
+
+    </ul>
+
+</nav>
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<header class="hero">
+
+<div class="hero-content">
+
+
+    <div class="reveal">
+
+        <div class="hero-small">
+            DIGITAL IDENTITY
+        </div>
+
+
+        <h1>
+
+            Z<span class="outline">AI</span><br>
+
+            <span class="wine">
+                D.
+            </span>
+
+        </h1>
+
+
+        <p class="hero-text">
+
+            Information Technology graduate specialized in
+            Smart Device Application Development.
+            Excellent graduate from Al al-Bayt University,
+            with 3 years of experience and a passion for
+            building modern digital experiences.
+
+        </p>
+
+
+        <div class="hero-actions">
+
+            <a
+                href="#about"
+                class="btn primary"
+            >
+                EXPLORE PROFILE
+                →
+            </a>
+
+
+            <a
+                href="#contact"
+                class="btn"
+            >
+                CONTACT
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =================================================
+         FUTURISTIC VISUAL
+    ================================================= -->
+
+    <div class="visual reveal">
+
+
+        <div class="orbit one">
+
+            <div
+                class="orbit-dot"
+                style="
+                    top:0;
+                    left:50%;
+                "
+            ></div>
+
+        </div>
+
+
+        <div class="orbit two">
+
+            <div
+                class="orbit-dot"
+                style="
+                    top:50%;
+                    right:0;
+                "
+            ></div>
+
+        </div>
+
+
+        <div class="orbit three">
+
+            <div
+                class="orbit-dot"
+                style="
+                    bottom:0;
+                    left:30%;
+                "
+            ></div>
+
+        </div>
+
+
+        <div class="core">
+
+            <div class="core-letter">
+                Z
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="scroll">
+
+    <span class="scroll-line"></span>
+
+    SCROLL TO DISCOVER
+
+</div>
+
+</header>
+
+
+<!-- =====================================================
+     ABOUT
+===================================================== -->
+
+<section id="about">
+
+    <div class="section-top">
+        01 / PROFILE
+    </div>
+
+
+    <h2 class="section-title">
+
+        More than a
+        <span>
+            CV.
+        </span>
+
+    </h2>
+
+
+    <div class="about-grid">
+
+
+        <div class="card reveal">
+
+            <div class="card-number">
+                WHO I AM
+            </div>
+
+
+            <h3>
+                Technology.
+                Creativity.
+                Precision.
+            </h3>
+
+
+            <p>
+
+                I am an Information Technology graduate
+                specialized in Smart Device Application
+                Development.
+
+                <br><br>
+
+                I enjoy transforming ideas into practical
+                digital solutions and continuously
+                developing my technical skills.
+
+                <br><br>
+
+                My approach combines technical knowledge,
+                problem solving and attention to detail.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="card reveal">
+
+            <div class="card-number">
+                EDUCATION
+            </div>
+
+
+            <h3>
+                Al al-Bayt University
+            </h3>
+
+
+            <p>
+
+                Bachelor of Information Technology
+
+                <br>
+
+                Smart Device Application Development
+
+            </p>
+
+
+            <div class="education">
+
+                <strong>
+                    Academic Achievement
+                </strong>
+
+                <span>
+                    Excellent Graduate
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="stats reveal">
+
+        <div class="stat">
+
+            <div class="stat-number">
+                03
+            </div>
+
+            <div class="stat-label">
+                YEARS EXPERIENCE
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                05
+            </div>
+
+            <div class="stat-label">
+                PROFESSIONAL COURSES
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-number">
+                01
+            </div>
+
+            <div class="stat-label">
+                UNIVERSITY DEGREE
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     SKILLS
+===================================================== -->
+
+<section id="skills">
+
+    <div class="section-top">
+        02 / EXPERTISE
+    </div>
+
+
+    <h2 class="section-title">
+
+        Technical
+        <span>
+            Arsenal.
+        </span>
+
+    </h2>
+
+
+    <div class="skills">
+
+
+        <div class="skill reveal">
+
+            <div class="skill-head">
+
+                <span class="skill-name">
+                    Web Development
+                </span>
+
+                <span class="skill-percent">
+                    90%
+                </span>
+
+            </div>
+
+
+            <div class="skill-bar">
+
+                <span style="width:90%">
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="skill reveal">
+
+            <div class="skill-head">
+
+                <span class="skill-name">
+                    Application Development
+                </span>
+
+                <span class="skill-percent">
+                    88%
+                </span>
+
+            </div>
+
+
+            <div class="skill-bar">
+
+                <span style="width:88%">
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="skill reveal">
+
+            <div class="skill-head">
+
+                <span class="skill-name">
+                    Programming
+                </span>
+
+                <span class="skill-percent">
+                    85%
+                </span>
+
+            </div>
+
+
+            <div class="skill-bar">
+
+                <span style="width:85%">
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="skill reveal">
+
+            <div class="skill-head">
+
+                <span class="skill-name">
+                    Database
+                </span>
+
+                <span class="skill-percent">
+                    80%
+                </span>
+
+            </div>
+
+
+            <div class="skill-bar">
+
+                <span style="width:80%">
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="skill reveal">
+
+            <div class="skill-head">
+
+                <span class="skill-name">
+                    UI / UX
+                </span>
+
+                <span class="skill-percent">
+                    85%
+                </span>
+
+            </div>
+
+
+            <div class="skill-bar">
+
+                <span style="width:85%">
+                </span>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="skill reveal">
+
+            <div class="skill-head">
+
+                <span class="skill-name">
+                    Problem Solving
+                </span>
+
+                <span class="skill-percent">
+                    92%
+                </span>
+
+            </div>
+
+
+            <div class="skill-bar">
+
+                <span style="width:92%">
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     EXPERIENCE
+===================================================== -->
+
+<section id="experience">
+
+    <div class="section-top">
+        03 / EXPERIENCE
+    </div>
+
+
+    <h2 class="section-title">
+
+        The road
+        <span>
+            so far.
+        </span>
+
+    </h2>
+
+
+    <div class="timeline">
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-date">
+                3 YEARS EXPERIENCE
+            </div>
+
+
+            <h3>
+                IT & Application Development
+            </h3>
+
+
+            <p>
+
+                Three years of practical experience
+                in information technology and application
+                development, including programming,
+                troubleshooting, technical problem solving
+                and developing digital solutions.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-date">
+                PROFESSIONAL EXPERIENCE
+            </div>
+
+
+            <h3>
+                Smart Device Applications
+            </h3>
+
+
+            <p>
+
+                Experience related to smart device
+                applications, focusing on functionality,
+                usability, user experience and modern
+                development practices.
+
+            </p>
+
+        </div>
+
+
+
+        <div class="timeline-item reveal">
+
+            <div class="timeline-date">
+                CONTINUOUS DEVELOPMENT
+            </div>
+
+
+            <h3>
+                Always Learning
+            </h3>
+
+
+            <p>
+
+                Continuously improving technical knowledge,
+                exploring new technologies and developing
+                better ways to solve problems.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     COURSES
+===================================================== -->
+
+<section id="courses">
+
+    <div class="section-top">
+        04 / TRAINING
+    </div>
+
+
+    <h2 class="section-title">
+
+        Knowledge
+        <span>
+            Beyond.
+        </span>
+
+    </h2>
+
+
+    <div class="courses">
+
+
+        <div class="course reveal">
+
+            <div class="course-number">
+                01 / COURSE
+            </div>
+
+            <h3>
+                Technical Training
+            </h3>
+
+            <p>
+                Professional technology training.
+            </p>
+
+        </div>
+
+
+
+        <div class="course reveal">
+
+            <div class="course-number">
+                02 / COURSE
+            </div>
+
+            <h3>
+                Programming
+            </h3>
+
+            <p>
+                Programming and software development.
+            </p>
+
+        </div>
+
+
+
+        <div class="course reveal">
+
+            <div class="course-number">
+                03 / COURSE
+            </div>
+
+            <h3>
+                Application Development
+            </h3>
+
+            <p>
+                Application development training.
+            </p>
+
+        </div>
+
+
+
+        <div class="course reveal">
+
+            <div class="course-number">
+                04 / COURSE
+            </div>
+
+            <h3>
+                Information Technology
+            </h3>
+
+            <p>
+                IT and technical skills.
+            </p>
+
+        </div>
+
+
+
+        <div class="course reveal">
+
+            <div class="course-number">
+                05 / COURSE
+            </div>
+
+            <h3>
+                Professional Development
+            </h3>
+
+            <p>
+                Professional and technical training.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     CONTACT
+===================================================== -->
+
+<section id="contact" class="contact">
+
+    <div class="section-top">
+        CONTACT
+    </div>
+
+
+    <h2 class="section-title">
+
+        Let's create
+        <span>
+            something.
+        </span>
+
+    </h2>
+
+
+    <p class="contact-description">
+
+        Open to professional opportunities,
+        technology projects and new challenges.
+
+    </p>
+
+
+    <div class="contact-buttons">
+
+        <a
+            href="mailto:your.email@example.com"
+            class="contact-button"
+        >
+            EMAIL
+        </a>
+
+
+        <a
+            href="tel:+962000000000"
+            class="contact-button"
+        >
+            PHONE
+        </a>
+
+
+        <a
+            href="#"
+            class="contact-button"
+        >
+            LINKEDIN
+        </a>
+
+
+        <a
+            href="#"
+            class="contact-button"
+        >
+            GITHUB
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <div>
+        DIGITAL IDENTITY / <strong>ZAID</strong>
+    </div>
+
+    <div>
+        © <span id="year"></span>
+    </div>
+
+</footer>
+
+
+<script>
+
+/* =====================================================
+   CURSOR
+===================================================== */
+
+const cursor =
+    document.querySelector(".cursor");
+
+const ring =
+    document.querySelector(".cursor-ring");
+
+document.addEventListener(
+    "mousemove",
+    e => {
+
+        cursor.style.left =
+            e.clientX + "px";
+
+        cursor.style.top =
+            e.clientY + "px";
+
+        ring.style.left =
+            e.clientX + "px";
+
+        ring.style.top =
+            e.clientY + "px";
+
+    }
+);
+
+
+/* =====================================================
+   NAVBAR
+===================================================== */
+
+const navbar =
+    document.getElementById("navbar");
+
+window.addEventListener(
+    "scroll",
+    () => {
+
+        if(window.scrollY > 50){
+
+            navbar.classList.add(
+                "scrolled"
+            );
+
+        }else{
+
+            navbar.classList.remove(
+                "scrolled"
+            );
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   REVEAL ANIMATION
+===================================================== */
+
+const reveals =
+    document.querySelectorAll(
+        ".reveal"
+    );
+
+
+const observer =
+    new IntersectionObserver(
+        entries => {
+
+            entries.forEach(
+                entry => {
+
+                    if(
+                        entry.isIntersecting
+                    ){
+
+                        entry.target.classList.add(
+                            "active"
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+        {
+            threshold:.12
+        }
+    );
+
+
+reveals.forEach(
+    item =>
+        observer.observe(item)
+);
+
+
+/* =====================================================
+   YEAR
+===================================================== */
+
+document.getElementById(
+    "year"
+).textContent =
+    new Date().getFullYear();
+
+
+/* =====================================================
+   3D CARD EFFECT
+===================================================== */
+
+const cards =
+    document.querySelectorAll(
+        ".card, .skill, .course"
+    );
+
+
+cards.forEach(card => {
+
+    card.addEventListener(
+        "mousemove",
+        e => {
+
+            const rect =
+                card.getBoundingClientRect();
+
+            const x =
+                e.clientX - rect.left;
+
+            const y =
+                e.clientY - rect.top;
+
+            const rotateX =
+                ((y / rect.height) - .5) * -5;
+
+            const rotateY =
+                ((x / rect.width) - .5) * 5;
+
+            card.style.transform =
+                `
+                perspective(800px)
+                rotateX(${rotateX}deg)
+                rotateY(${rotateY}deg)
+                translateY(-5px)
+                `;
+
+        }
+    );
+
+
+    card.addEventListener(
+        "mouseleave",
+        () => {
+
+            card.style.transform =
+                "";
+
+        }
+    );
+
+});
+
+</script>
+
+</body>
+</html>
